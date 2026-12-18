@@ -1,0 +1,64 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FruitLens • Phân loại cam và lựu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f1;color:#153f34;font:16px/1.55 Arial,sans-serif}main{max-width:1050px;margin:auto;padding:0 24px}header,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:24px 0;border-bottom:1px solid #dae1d7}strong{font-size:24px;letter-spacing:-1px}strong:before{content:'';display:inline-block;width:22px;height:22px;border-radius:60% 10% 60% 60%;background:#ef782d;margin-right:9px;vertical-align:-2px}small,footer,p{color:#5f726b}h1{font-size:clamp(31px,5vw,50px);letter-spacing:-1.8px;line-height:1.16;margin:44px 0 12px}p{margin:0 0 28px}section{display:grid;grid-template-columns:1fr 1fr;gap:20px}article{background:white;border:1px solid #e1e6dd;border-radius:24px;padding:25px;min-width:0}h2{font-size:19px;margin:0 0 20px}button{cursor:pointer;border:0;font:600 14px Arial;color:inherit;background:#eef3eb;padding:12px 16px;border-radius:30px}button:hover{background:#dce9dc}#drop{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:290px;border:2px dashed #bdcfc1;border-radius:18px;background:#f7faf6;gap:14px;font-size:16px;overflow:hidden;padding:0}#drop:hover,#drop.over{border-color:#25785d;background:#eff8ef}#drop img{width:100%;height:100%;object-fit:contain}#drop span{background:#145c46;color:white;font-size:14px;padding:13px 22px;border-radius:28px}.samples{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}.samples button{padding:5px 14px 5px 5px}.samples img{height:32px;width:32px;object-fit:cover;border-radius:50%;vertical-align:middle;margin-right:8px}#empty{text-align:center;padding:65px 0 35px}#empty p{max-width:290px;margin:12px auto}h3{font-size:26px;margin:12px 0 0;letter-spacing:-.6px}#rows{margin:24px 0}.line{font-size:14px}progress{appearance:none;border:none;background:#edf1ea;height:8px;width:100%;margin:8px 0 15px;border-radius:12px;overflow:hidden;accent-color:#18775a}progress::-webkit-progress-bar{background:#edf1ea}progress::-webkit-progress-value{background:#18775a;border-radius:12px}footer{font-size:13px;margin:24px 0 40px}#change{margin-top:12px}#result small{overflow-wrap:anywhere}#error{color:#ac3617;margin:10px 0} [hidden]{display:none!important}@media(max-width:720px){section{grid-template-columns:1fr}main{padding:0 14px}article{padding:18px}h1{margin-top:26px}#drop{height:235px}#empty{padding:10px 0}header small{font-size:12px}}
+</style>
+<main><header><strong>FruitLens</strong><small>MobileNetV2 &nbsp; / &nbsp; 9 lớp</small></header>
+<h1>Kiểm tra tình trạng cam và lựu</h1><p>Chọn ảnh chụp rõ một quả để xem dự đoán của mô hình.</p>
+<section><article><h2>Ảnh đầu vào</h2>
+<input hidden type="file" id="file" accept="image/jpeg,image/png,image/webp">
+<button id="drop" aria-label="Chọn ảnh từ thiết bị">
+<svg width="64" height="60" viewBox="0 0 64 60" fill="none" stroke="#21654f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="46" height="42" rx="9"/><circle cx="21" cy="23" r="5" fill="#f6a84c" stroke="none"/><path d="M9 42l12-10 9 7 13-15 10 10"/><circle cx="50" cy="44" r="13" fill="#21654f"/><path stroke="white" d="M50 38v12m-6-6h12"/></svg>
+Kéo và thả ảnh vào đây<small>JPG, PNG, WebP · Tối đa 10 MB</small><span>Chọn ảnh từ máy</span></button>
+<div id="change" hidden><button id="replace">Đổi ảnh</button> <button id="heat" hidden>Xem bản đồ nhiệt</button> <button id="reset">Xóa</button></div>
+<div class="samples"><small>Thử ảnh mẫu</small><button data-img="cam"><img src="/static/cam.jpg" alt="">Cam</button><button data-img="luu"><img src="/static/luu.jpg" alt="">Lựu</button></div><div id="error" role="alert"></div></article>
+<article aria-live="polite"><h2>Kết quả dự đoán</h2><div id="empty">
+<svg width="154" height="103" viewBox="0 0 154 103"><ellipse cx="76" cy="93" rx="64" ry="6" fill="#edf1e7"/><circle cx="53" cy="57" r="38" fill="#ff992d"/><path d="M53 21Q24 22 26 1Q48 1 53 21" fill="#267759"/><path d="M55 20Q69 0 89 11Q76 29 55 20" fill="#87ae53"/><path d="M25 51Q26 40 36 34" fill="none" stroke="#ffcc7f" stroke-width="6" stroke-linecap="round"/><path fill="#be4051" d="M94 33L88 17L99 24L106 13L111 25L124 21L116 34C154 51 138 96 105 95C66 96 59 48 94 33"/><path d="M84 57Q86 48 94 44" stroke="#ef8890" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+<h2 id="status">Chưa có ảnh</h2><p>Chọn ảnh của bạn hoặc thử ảnh mẫu để bắt đầu.</p></div>
+<div id="result" hidden><small>DỰ ĐOÁN CAO NHẤT</small><h3 id="top"></h3><small id="raw"></small><div id="rows"></div><button id="more">Xem cả 9 lớp</button></div></article></section>
+<footer>Mô hình luôn chọn một trong 9 lớp, kể cả khi ảnh không phải cam hoặc lựu. Điểm dự đoán chỉ mang tính tham khảo.</footer></main>
+<script>
+const $=id=>document.getElementById(id), drop=$('drop'), initial=drop.innerHTML
+let seq=0,url,items=[],expanded=false
+$('replace').onclick=drop.onclick=()=>$('file').click()
+$('file').onchange=e=>{const f=e.target.files[0];if(f) analyze(f);e.target.value=''}
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')}
+drop.ondragleave=()=>drop.classList.remove('over')
+drop.ondrop=e=>{e.preventDefault();drop.ondragleave();if(e.dataTransfer.files[0])analyze(e.dataTransfer.files[0])}
+function clearView(){
+ seq++;if(url)URL.revokeObjectURL(url);drop.innerHTML=initial
+ $('change').hidden=$('heat').hidden=$('result').hidden=true
+ $('empty').hidden=false;$('status').textContent='Chưa có ảnh';$('error').textContent=''
+}
+$('reset').onclick=clearView
+function draw(){
+ $('rows').replaceChildren()
+ for(const r of items.slice(0,expanded?9:3)){
+ const line=document.createElement('div');line.className='line'
+ const score=document.createElement('b');score.textContent=(100*r.score).toFixed(2).replace('.',',')+'%'
+ line.append(r.name,score);const bar=document.createElement('progress');bar.value=r.score
+ $('rows').append(line,bar)}
+ $('more').textContent=expanded?'Thu gọn':'Xem cả 9 lớp'
+}
+$('more').onclick=()=>{expanded=!expanded;draw()}
+async function analyze(file){
+ clearView();const id=seq
+ try{
+ if(typeof file==='string')file=await (await fetch('/static/'+file+'.jpg')).blob()
+ if(id!==seq)return
+ if(file.size>10485760)throw Error('Ảnh vượt quá 10 MB.')
+ $('status').textContent='Đang phân tích…'
+ const form=new FormData();form.append('image',file,'input')
+ const res=await fetch('/predict',{method:'POST',body:form})
+ if(res.status>=500)throw Error('Lỗi mô hình. Hãy kiểm tra cửa sổ Terminal.')
+ const data=await res.json();if(id!==seq)return
+ if(!res.ok)throw Error(data.error)
+ const img=new Image();img.alt='Ảnh đang phân tích';img.src=url=URL.createObjectURL(file);drop.replaceChildren(img)
+ $('change').hidden=$('result').hidden=false;$('empty').hidden=true
+ items=data.results;expanded=false;$('top').textContent=items[0].name;$('raw').textContent=items[0].label;draw()
+ let on=false;$('heat').hidden=!data.cam;$('heat').textContent='Xem bản đồ nhiệt'
+ $('heat').onclick=()=>{on=!on;img.src=on?'data:image/png;base64,'+data.cam:url;$('heat').textContent=on?'Xem ảnh gốc':'Xem bản đồ nhiệt'}
+ }catch(e){if(id===seq){clearView();$('error').textContent=e.message==='Failed to fetch'?'Không kết nối được máy chủ. Hãy chạy lại app.py.':e.message}}
+}
+document.querySelectorAll('[data-img]').forEach(b=>b.onclick=()=>analyze(b.dataset.img))
+</script></html>
