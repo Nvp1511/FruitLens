@@ -73,3 +73,28 @@ Có thể dùng Source Control trong VS Code để xem thay đổi, Stage, Commi
 - Thiếu tensorflow → kiểm tra đúng môi trường .venv và chạy lại lệnh cài requirements.txt. Nếu lỗi DLL trên Windows, kiểm tra Microsoft Visual C++ Redistributable x64.
 - Cổng 5050 đang bận → dừng phiên FruitLens đang mở trước khi chạy lại.
 - Ảnh HEIC → xuất thành JPG hoặc PNG, tối đa 10 MB và 25 triệu pixel.
+
+## 6. Deploy bằng Vercel
+
+Repo đã có `vercel.json` để Vercel chạy Flask app trong `app.py`.
+
+1. Đẩy toàn bộ dự án lên GitHub:
+
+~~~powershell
+git add .
+git add -f model/best_model.keras static/cam.jpg static/luu.jpg
+git commit -m "Prepare FruitLens for Vercel"
+git push
+~~~
+
+2. Mở https://vercel.com/new và import kho GitHub.
+3. Chọn **Import Project** rồi cấu hình:
+   - Framework Preset: `Other`
+   - Root Directory: `FruitLens`
+   - Build Command: để trống
+   - Output Directory: để trống
+4. Nhấn **Deploy**.
+
+Sau khi deploy, Vercel cung cấp địa chỉ dạng `https://ten-du-an.vercel.app`. Trang chủ và API `/predict` được phục vụ cùng ứng dụng.
+
+TensorFlow làm gói triển khai nặng và có thể khởi động chậm. Nếu Vercel báo vượt giới hạn gói hoặc hết thời gian boot, hãy deploy frontend tại Vercel và phần Flask/TensorFlow tại Render hoặc Railway. Giữ `Root Directory` là `FruitLens` vì `app.py`, `requirements.txt` và `model/` nằm trong thư mục đó.

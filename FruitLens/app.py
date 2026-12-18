@@ -71,3 +71,6 @@ def predict():
 if __name__ == "__main__":
     print("Mở http://127.0.0.1:5050 để dùng FruitLens")
     app.run(host="127.0.0.1", port=5050, debug=False)
+
+# Vercel tìm biến ASGI/WSGI ứng dụng qua module Python.
+application = app
