@@ -98,3 +98,10 @@ git push
 Sau khi deploy, Vercel cung cấp địa chỉ dạng `https://ten-du-an.vercel.app`. Trang chủ và API `/predict` được phục vụ cùng ứng dụng.
 
 TensorFlow làm gói triển khai nặng và có thể khởi động chậm. Nếu Vercel báo vượt giới hạn gói hoặc hết thời gian boot, hãy deploy frontend tại Vercel và phần Flask/TensorFlow tại Render hoặc Railway. Giữ `Root Directory` là `FruitLens` vì `app.py`, `requirements.txt` và `model/` nằm trong thư mục đó.
+
+Nếu URL đang trả 404 ở cả trang chủ và `/predict`, kiểm tra lại phần **Settings → Root Directory**:
+
+- Nếu Root Directory là `FruitLens`: Vercel dùng `FruitLens/vercel.json` và `FruitLens/api/index.py`.
+- Nếu để Root Directory trống: Vercel dùng `vercel.json` ở thư mục gốc và `api/index.py`.
+
+Không điền cả hai cấu hình; chọn đúng một tùy theo Root Directory. Sau khi đổi setting, mở **Deployments**, chọn deployment mới nhất rồi nhấn **Redeploy**.
